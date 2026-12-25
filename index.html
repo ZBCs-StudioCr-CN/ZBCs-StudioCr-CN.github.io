@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>张百川的产品作品集｜武汉 AI 产品经理</title>
-<meta name="description" content="张百川的职业教育与医疗产品实践。了解 AI 知识库、产教融合平台，以及教学出题助手的 20 条评测记录。">
+<meta name="description" content="张百川的职业教育与医疗产品实践。了解 AI 知识库、产教融合教学平台，教学智能体评测、年轮和 ProtoAgent。">
 <meta property="og:title" content="张百川的 AI 产品作品集">
-<meta property="og:description" content="从教师找资料到学生做实训，附教学出题助手的逐例复盘。">
+<meta property="og:description" content="职教产品升级与智能体复盘，附年轮和 ProtoAgent 项目。">
 <meta property="og:image" content="https://zbcs-studiocr-cn.github.io/images/avatar.png">
 <meta property="og:url" content="https://zbcs-studiocr-cn.github.io/">
 <link rel="icon" href="images/avatar.png">
@@ -481,18 +481,34 @@ footer{padding:58px 0 28px}.end{display:flex;gap:16px;flex-wrap:wrap;font-size:1
 @media(max-width:540px){.nav-links a:last-child{display:none}.nav-links{gap:13px}.hero-text>small{letter-spacing:.05em}}
 @media(max-width:375px){.hero-avatar-wrap{width:68px;height:68px}.hero-text>small{letter-spacing:0}.hero h1{font-size:42px}.hero-actions a{padding:11px}.nav-links{gap:9px}.pick select{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;opacity:1;transition:none!important}body:before{opacity:.3}}
-@media(prefers-reduced-motion:reduce){.hero h1,.hero-subtitle,.hero-actions,.hero-visual{opacity:1!important}} .scores dd{word-break:keep-all}.scores dd span{display:inline-block;margin-right:1em}</style></head>
+@media(prefers-reduced-motion:reduce){.hero h1,.hero-subtitle,.hero-actions,.hero-visual{opacity:1!important}} .scores dd{word-break:keep-all}.scores dd span{display:inline-block;margin-right:1em}
+
+#projects{border-top:1px solid var(--line-2)}
+.project-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.more-projects{align-self:center;font-size:15px;margin-left:8px;color:var(--ink-2)}
+.debug{margin:0 0 42px;padding-top:30px;border-top:1px solid var(--line-2)}
+.debug dl{display:grid;grid-template-columns:9em 1fr;gap:16px}
+.debug h3{font-size:21px}
+@media(max-width:768px){
+ .more-projects{margin:5px 0 0}.debug dl{display:block}.debug dt{margin-top:18px}
+ .nav-links{gap:12px}.nav-links a{font-size:13px}
+}
+@media(max-width:540px){
+ .nav-links a:nth-child(2){display:none}
+ .more-projects{flex-basis:100%}
+}
+@media(max-width:375px){.nav-links{gap:9px}.nav-inner{padding-inline:12px}}</style></head>
 <body id="top"><a class="skip" href="#main">跳到产品案例</a>
 <nav id="nav" aria-label="主导航"><div class="nav-inner">
 <a href="#top" class="nav-logo">张<span>百川</span></a>
-<div class="nav-links"><a href="#work">产品案例</a><a href="#lab">智能体评测</a><a href="#experience">职业经历</a></div>
+<div class="nav-links"><a href="#work">产品案例</a><a href="#lab">智能体评测</a><a href="#projects">个人项目</a><a href="#experience">职业经历</a></div>
 <a href="#contact" class="nav-cta">联系我</a></div></nav>
 <header class="hero" id="about"><div class="hero-inner"><div class="hero-text">
 <small>武汉　/　AI 产品经理</small>
 <h1>张<span class="accent">百川</span></h1>
 <p class="hero-subtitle">我为职业院校设计 AI 教学产品，帮助教师从教材出题、评阅实训作品，再把学生的表现与岗位要求联系起来。</p>
-<p class="hero-subtitle">我主导了职教 AI 知识库与产教融合平台升级。升级后，公司在武汉两所职业院校的相关项目中标，<strong>合计约 110 万元。</strong></p>
-<div class="hero-actions"><a class="btn-primary" href="#work">查看产品案例 ↓</a><a class="btn-ghost" href="#lab">看 20 条评测</a></div></div>
+<p class="hero-subtitle">我主导了职教 AI 知识库与产教融合教学平台升级。升级后，公司在武汉两所职业院校的相关项目中标，<strong>合计约 110 万元。</strong></p>
+<div class="hero-actions"><a class="btn-primary" href="#work">查看产品案例 ↓</a><a class="btn-ghost" href="#lab">看 20 条评测</a><a class="more-projects" href="#projects">年轮与 ProtoAgent ↓</a></div></div>
 <div class="hero-visual">
       <div class="hero-avatar-wrap">
         <img class="hero-avatar" src="images/avatar.png" alt="张百川">
@@ -517,24 +533,31 @@ footer{padding:58px 0 28px}.end{display:flex;gap:16px;flex-wrap:wrap;font-size:1
 <a class="inline" href="#lab">看一次出题助手复测 <span aria-hidden="true">↓</span></a>
 </div></article>
 <article class="feature">
-<header><span class="number">02</span><h3>产教融合平台</h3><p>AI 职教工场，教师端与学生端</p></header>
+<header><span class="number">02</span><h3>产教融合教学平台</h3><p>AI 职教工场 2.0　/　平台整体升级</p></header>
 <div>
-<h4>企业订单完成了，学生学会了什么？</h4>
-<p>企业按成果验收，教师还要判断每名学生掌握了哪些能力。我把工单、作品、评分和岗位要求串起来，明确哪些环节可以交给 AI，哪些决定留给教师。</p>
+<h4>哪些问题值得学校花钱解决？</h4>
+<p>我到院校分别和负责人、一线教师沟通。和负责人谈学校的采购重点与付费意愿，和教师一起梳理从布置实训到评价作品的操作。把两边的需求放在一起，决定哪些功能优先改、哪些页面需要重做。</p><p>这次升级要解决的一个问题是，企业验收了作品，教师还需要知道学生掌握了什么。我把企业订单拆成教学任务，让作品评价能继续用于学生能力画像与岗位推荐。</p>
 <ol class="flow"><li>管理员审核订单</li><li>教师拆分工单</li><li>学生提交作品</li><li>AI 初评</li><li>教师终审</li></ol>
-<dl><dt>谁决定成绩</dt><dd>AI 按评分规则给初评建议，教师结合原作复核并确定成绩。两者的分歧可作为下一轮评测样本。</dd>
+<dl><dt>如何升级平台</dt><dd>重新梳理师生端功能，调整教学内容和页面布局，重构教师端 6 个教学数据页面。备课和出题接入知识库，实训评价引入 AI 初评。</dd><dt>谁决定成绩</dt><dd>AI 按评分规则给初评建议，教师结合原作复核并确定成绩。两者的分歧可作为下一轮评测样本。</dd>
 <dt>如何推荐岗位</dt><dd>我为 13 个目标岗位设计不同权重，结合经教师确认的作品成绩、考试、学习和订单数据计算匹配度，供教师推荐岗位时参考。</dd>
-<dt>怎样推进版本</dt><dd>主导 1.2 版教师端 6 个数据页面重构，完成 2.0 版功能与交互设计，协同研发、测试和运营推进交付，编写教师使用手册。</dd></dl>
+<dt>怎样推进版本</dt><dd>从 1.2 版的数据页面重构到 2.0 版整体升级，我负责版本规划、原型与交互设计，协调研发、测试和运营交付，并跟踪教师反馈。</dd></dl>
 </div></article>
 </div></section>
 <section id="lab"><div class="section-inner">
-<div class="section-label">教学出题助手　/　智能体评测</div>
+<div class="section-label">教学出题助手　/　智能体调试与评测</div>
 <h2 class="section-title">24 道题，满分怎么只有 <em>48</em> 分？</h2>
 <p class="lead">一份期末卷要求 24 题、100 分。智能体生成了完整的 24 题，却把后半卷也写成了单选题。这个例子让我把验收拆成三步，分别检查能否交付、是否符合组卷要求、内容能否用于教学。</p>
 <div class="study">
 <div><h3>接口成功，教师没拿到卷子</h3><p>原生 MCP 接口的 18 条出卷请求都返回 HTTP 200，但只提示先选择教材。对照网页端手选教材的流程，我检查了接口参数，发现请求里没有带上教师选定的教材。</p></div>
 <div><h3>改用正文，分段生成</h3><p>我把教材和组卷要求直接放入提示词，关闭工具调用。长卷曾在约 60 秒时超时，于是改为在同一会话按题号分段，依次生成学生卷、教师卷和细目表。</p></div>
 </div>
+<div class="debug">
+<h3>调试时，我先确定哪一步出了问题</h3>
+<dl><dt>固定评测用例</dt><dd>先写明授课范围、题量、总分和预期行为。把“应当出卷”和“应当追问”分开，避免把正确的追问算作失败。</dd>
+<dt>检查函数调用</dt><dd>对照网页选材和接口请求，检查工具列表、入参和返回内容。原生调用缺少选材信息时，先用教材正文做对照，验证模型拿到资料后能否完成任务。</dd>
+<dt>检查 RAG 检索</dt><dd>对于答案缺少依据的用例，先找教材原文，检查文件分片是否把标题、题干和关键依据拆开，再看检索结果是否包含目标片段。只有取到了正确材料，才能进一步判断生成内容是否忠实。</dd>
+<dt>调整提示词</dt><dd>限定教材范围和每段题号，分开生成学生卷、教师卷与细目表。复测时分别核对题量、题型、分值和答案依据，保留异常用例做回归。</dd></dl>
+<p class="small">下方记录来自出题助手的离线对照。正文输入方案不经过知识库检索，不能用来计算 RAG 召回率或证明分片调整的收益。</p></div>
 <div class="run">
 <h3>换一份卷子，逐项核对</h3>
 <p class="small">2026 年 12 月离线复测。以下为脱敏记录，切换用例可在本地重新计算，无需调用模型。</p>
@@ -550,10 +573,27 @@ footer{padding:58px 0 28px}.end{display:flex;gap:16px;flex-wrap:wrap;font-size:1
 </details></div>
 <div class="takeaway"><h3>我会怎样决定是否上线</h3><p>18 份都交齐了材料，17 份细目表的总分符合要求。缺少教学范围时助手会追问，但遇到不存在的学期仍会继续。我的建议是先校验学期和教材范围，再按题型与分值拦截不合格试卷，最后交给教师审题。原生接口能否正确接收教材，还要单独复测。</p></div>
 </div></section>
+<section id="projects"><div class="section-inner">
+<div class="section-label">个人项目</div>
+<h2 class="section-title">年轮与 ProtoAgent</h2>
+<article class="feature" id="nianlun">
+<header><span class="number">01</span><h3>年轮</h3><p>项目创始人　/　家庭人生档案</p></header>
+<div><h4>把长辈的故事做成一本能送出去的书</h4>
+<p>老照片在不同家人手里，照片背后的故事却可能只有长辈知道。我创办年轮，让一家人可以一起补充照片和口述，按人生阶段整理成故事。</p>
+<p>我负责产品设计与制作流程。家人提供素材，AI 辅助整理，人工核对人物、年代和事件，再制作成网页长卷、纪念图册或影片。</p>
+<a class="inline" href="http://124.222.132.74/" rel="noreferrer">访问年轮官网，查看长卷样例 ↗</a>
+</div></article>
+<article class="feature" id="protoagent">
+<header><span class="number">02</span><h3>ProtoAgent</h3><p>AI 交互原型生成工具</p></header>
+<div><h4>让 AI 在同一份原型上继续修改</h4>
+<p>产品评审后，常常只需要改一个入口。比如把首页的“新建知识库”改成“创建知识库”，弹窗标题要保留，搜索和收藏也得照常使用。</p>
+<p>我用 ProtoAgent 把页面拆成可复用的组件。AI 通过 MCP 或命令行选择组件、搭建页面、连接交互。下一轮可以限定修改的节点，先预览影响，再验证操作流程，必要时回滚。</p>
+<div class="project-links"><a class="inline" href="https://zbcs-studiocr-cn.github.io/ProtoAgent/">体验生成的教师知识库原型 ↗</a><a class="inline" href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent">项目源码与使用说明 ↗</a></div>
+</div></article></div></section>
 <section id="experience"><div class="section-inner">
 <div class="section-label">职业经历</div>
 <h2 class="section-title">从医疗服务到教学产品</h2>
-<div class="role"><time>2026.03 至今</time><h3>武汉华工智云科技有限公司</h3><p><strong>AI 产品经理</strong>　负责职教知识库与产教融合平台升级，从校方需求调研、原型评审到智能体验收与版本交付。</p></div>
+<div class="role"><time>2026.03 至今</time><h3>武汉华工智云科技有限公司</h3><p><strong>AI 产品经理</strong>　负责职教知识库与产教融合教学平台升级，从校方需求调研、原型评审到智能体验收与版本交付。</p></div>
 <div class="role"><time>2024.05 – 2026.03</time><h3>金英杰医学（人民医学网）</h3><p><strong>临床教育项目负责人</strong>　从零搭建临床医学教育项目，为湖北 20 余家医疗机构提供课程与考核服务，首年课程业绩 60 万元。</p></div>
 <div class="role"><time>2022.05 – 2024.05</time><h3>康圣环球</h3><p><strong>项目经理</strong>　协同 4 个部门推动医疗检测服务 App 上线，整合下单、物流跟踪、报告查询和服务评价。</p></div>
 <div class="role"><time>2019.10 – 2022.05</time><h3>北京贝瑞和康</h3><p><strong>客服管理</strong>　跟踪订单、协调异常处理，分析客户行为和销售数据。</p></div>
