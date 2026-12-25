@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>职教产品与智能体评测 · 张百川</title>
+<meta name="description" content="张百川的职业教育与医疗产品实践。了解 AI 知识库、产教融合教学平台，教学智能体评测、年轮和 ProtoAgent。">
+<meta property="og:title" content="张百川的 AI 产品作品集">
+<meta property="og:description" content="职教产品升级与智能体复盘，附年轮和 ProtoAgent 项目。">
+<meta property="og:image" content="https://zbcs-studiocr-cn.github.io/images/avatar.png">
+<meta property="og:url" content="https://zbcs-studiocr-cn.github.io/">
+<link rel="icon" href="images/avatar.png">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   WARM EDITORIAL NOIR — 张百川 Portfolio v2
+   Design: Deep warm charcoal + copper accents + sage secondary
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #0E0D0B;
+  --bg-2: #16140F;
+  --bg-3: #1E1B14;
+  --ink: #EDE8DF;
+  --ink-2: #A8A095;
+  --ink-3: #6B6459;
+  --copper: #D4843A;
+  --copper-dim: rgba(212, 132, 58, 0.12);
+  --copper-glow: rgba(212, 132, 58, 0.25);
+  --sage: #8B9D83;
+  --sage-dim: rgba(139, 157, 131, 0.12);
+  --cream: #E8DCC4;
+  --line: rgba(237, 232, 223, 0.08);
+  --line-2: rgba(237, 232, 223, 0.15);
+  --serif: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --sans: 'Noto Sans SC', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --max-w: 1200px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+
+}
+
+/* ── FILM GRAIN OVERLAY ─────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: overlay;
+}
+
+/* ── NAVIGATION ─────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  background: rgba(14, 13, 11, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.3s;
+}
+nav.scrolled { padding: 12px 0; }
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-logo span {
+  color: var(--copper);
+  font-style: italic;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--copper);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  padding: 8px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-cta:hover {
+  border-color: var(--copper);
+  background: var(--copper-dim);
+  color: var(--copper);
+}
+.nav-cta svg { width: 14px; height: 14px; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-inner { padding: 0 24px; }
+}
+
+/* ── HERO ───────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 10%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--copper-glow) 0%, transparent 60%);
+  filter: blur(80px);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 5%; left: -5%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--sage-dim) 0%, transparent 60%);
+  filter: blur(100px);
+  animation: drift 25s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 30px) scale(1.15); }
+}
+.hero-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero { min-height: auto; padding: 140px 0 60px; }
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--copper-dim);
+  border: 1px solid rgba(212, 132, 58, 0.2);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--copper);
+  letter-spacing: 0.05em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.1s forwards;
+}
+.hero-tag .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 8px var(--sage);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero h1 .accent {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--copper);
+}
+.hero-subtitle {
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 540px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.35s forwards;
+}
+.hero-subtitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink);
+  font-weight: 500;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.hero-meta-item svg {
+  width: 16px; height: 16px;
+  stroke: var(--copper);
+  fill: none;
+  stroke-width: 1.5;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.65s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--copper);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.25s;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--copper-glow);
+}
+.btn-primary svg { width: 16px; height: 16px; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.25s;
+}
+.btn-ghost:hover {
+  border-color: var(--copper);
+  color: var(--copper);
+}
+.btn-ghost svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 1s 0.4s forwards;
+}
+.hero-avatar-wrap {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto;
+}
+.hero-avatar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  animation: spin 30s linear infinite;
+}
+.hero-avatar-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border: 1px dashed rgba(212, 132, 58, 0.15);
+  border-radius: 50%;
+  animation: spin 40s linear infinite reverse;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg-2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 80px var(--copper-dim);
+}
+.hero-deco {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.1em;
+}
+.hero-deco-1 { top: -10px; right: -40px; }
+.hero-deco-2 { bottom: -10px; left: -30px; color: var(--copper); }
+
+@media (max-width: 900px) {
+  .hero-avatar-wrap { width: 220px; height: 220px; }
+  .hero-deco { display: none; }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(30px); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+  from { opacity: 0; }
+}
+
+/* ── SECTION COMMON ─────────────────────────── */
+section { position: relative; padding: 100px 0; }
+.section-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+@media (max-width: 768px) {
+  section { padding: 70px 0; }
+  .section-inner { padding: 0 24px; }
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--copper);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--copper);
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 48px;
+  max-width: 700px;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--copper);
+  font-weight: 500;
+}
+
+:root{--serif:Georgia,"Songti SC","STZhongsong","SimSun",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:Consolas,monospace;--copper:#e8a764;--ink-2:#c0b9af;--ink-3:#aea596}
+html{scroll-padding-top:76px}body{overflow-x:visible;font-variant-numeric:tabular-nums}body:before{z-index:3}
+a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:var(--copper)}a:active,button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:5px}
+.skip{position:fixed;top:-90px;padding:12px;background:var(--bg);z-index:120}.skip:focus{top:10px}
+.nav-links a,.nav-cta{font-size:15px}.nav-logo span,.hero h1 .accent{font-style:normal}
+.hero{min-height:auto;padding:152px 0 90px}.hero h1{font-size:clamp(56px,7vw,92px);letter-spacing:0;line-height:1.2}
+.hero-subtitle{max-width:32em;margin-bottom:26px;font-size:19px;line-height:1.9}
+.hero-visual{justify-self:center}.hero-avatar-wrap{width:278px;height:278px}.hero-avatar{object-position:center}
+.hero-text>small{display:block;letter-spacing:.12em;color:var(--copper);font-weight:600;font-size:16px;margin-bottom:12px}
+.hero-actions{gap:12px}.hero strong{color:var(--ink);white-space:nowrap}
+.hero-deco{background:var(--bg);padding:3px 7px}
+.folio,#experience{border-top:1px solid var(--line-2)}
+.section-label{font-family:var(--sans);font-size:14px;letter-spacing:.12em}
+.section-title{line-height:1.35;font-size:clamp(29px,4vw,45px);max-width:none;margin-bottom:32px;text-wrap:balance}
+.feature,.role,.takeaway{display:grid;gap:5%;grid-template-columns:33% 1fr;padding:46px 0;border-top:1px solid var(--line-2)}
+.feature:last-child{padding-bottom:0}
+.number{display:block;color:var(--copper);font:italic 32px Georgia;margin-bottom:14px}
+h3,h4{font-weight:600;line-height:1.55;text-wrap:pretty}
+.feature h3{font:normal 29px/1.55 var(--serif)}h4,.study h3,.takeaway h3{font-size:21px}
+main p,dd,.role time,.role>span{color:var(--ink-2);margin-top:12px;text-wrap:pretty;line-height:1.95}
+.feature header p{font-size:15px;margin-top:8px}
+dl{margin:26px 0 18px}dt{color:var(--copper);font-size:15px;line-height:1.9}
+.feature dl{display:grid;grid-template-columns:7em 1fr;gap:18px 14px}
+dd,.role p,.takeaway p,.role time,.role>span{margin:0}
+.inline{display:inline-block;color:var(--copper);margin-top:10px;text-decoration-thickness:1px}
+.inline:hover{color:var(--cream)}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;background:var(--bg-3);padding:16px 18px;margin-top:22px}
+.flow li:not(:last-child):after{content:'→';margin-left:12px;color:var(--copper)}
+#lab,footer{background:var(--bg-2);border-top:1px solid var(--line-2)}
+#lab .lead{max-width:46em;font-size:18px}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:44px 0}
+.run{background:var(--bg);padding:clamp(22px,4vw,52px);border-top:2px solid var(--copper)}
+.run h3,footer h2{font-size:clamp(22px,3vw,30px)}
+.small{font-size:14px;color:var(--ink-3)}
+.pick{display:flex;gap:12px;align-items:center;margin:26px 0;flex-wrap:wrap}
+select,button{font:inherit;cursor:pointer;border:1px solid var(--line-2);border-radius:5px;padding:10px 14px;color:var(--ink);background:var(--bg-3);max-width:100%}
+select:hover,button:hover{border-color:var(--copper)}button{color:var(--copper)}
+.scores{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line-2);padding:24px 0;gap:24px}
+.scores b{font:normal 28px/1.9 var(--serif);color:var(--ink)}.scores dd{font-size:14px}
+.timing{max-width:740px;margin:24px 0 16px}.timing>div{display:grid;grid-template-columns:5em 1fr 5em;gap:14px;align-items:center;margin:6px 0;font-size:14px}
+.timing span:last-child{text-align:right}.track{background:var(--bg-3);height:6px}.track i{height:100%;display:block;background:var(--copper)}
+details{border-top:1px solid var(--line-2);margin-top:24px;padding-top:18px}
+summary{cursor:pointer;color:var(--cream)}.takeaway{margin-top:42px;padding-bottom:0}
+.role{grid-template-columns:18% 28% 1fr;gap:3%;padding:26px 0}
+.role h3{font-size:17px}.role time,.role>span,.role p{font-size:15px}.role strong{font-weight:500;color:var(--ink)}
+footer{padding:58px 0 28px}.end{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin-top:48px}.end span{margin-right:auto}
+@media(max-width:960px){
+ .hero-inner{grid-template-columns:1fr 210px;gap:22px}.hero-avatar-wrap{width:180px;height:180px}
+ .feature,.takeaway,.role{grid-template-columns:1fr;gap:16px}.role{gap:6px}.feature header p{margin:2px 0 8px}.number{font-size:24px;margin-bottom:6px}
+}
+@media(max-width:768px){
+ .nav-links{display:flex;gap:16px}.nav-links a,.nav-cta{font-size:14px}.nav-logo{font-size:20px}.nav-cta{padding:5px 10px}.nav-cta svg{display:none}
+ nav{padding:14px 0}.hero{padding:112px 0 60px}.hero-inner{display:block;padding:0 24px}.hero-visual{position:absolute;right:24px;top:0}.hero-avatar-wrap{width:88px;height:88px}.hero-avatar-wrap:after,.hero-avatar-wrap:before{display:none}
+ .hero-text>small{font-size:14px}.hero h1{font-size:48px}.hero-subtitle,.lead,#lab .lead{font-size:17px}
+ .hero-actions a{padding:12px 17px}.study,.scores{grid-template-columns:1fr;gap:24px}.feature dl{display:block}.feature dt{margin-top:16px}.feature h3{font-size:26px}.feature{padding:30px 0}.feature h4,.study h3{font-size:19px}
+ .run{margin-inline:-10px}.pick label{width:100%}.pick select{flex:1;min-width:0}.pick select,.pick button{font-size:14px;padding:12px 7px}.timing>div{gap:6px;font-size:13px}
+ .scores{gap:12px}.scores b{font-size:23px}.end span{width:100%}.flow{padding:12px}.nav-inner{padding:0 18px}
+}
+@media(max-width:540px){.nav-links a:last-child{display:none}.nav-links{gap:13px}.hero-text>small{letter-spacing:.05em}}
+@media(max-width:375px){.hero-avatar-wrap{width:68px;height:68px}.hero-text>small{letter-spacing:0}.hero h1{font-size:42px}.hero-actions a{padding:11px}.nav-links{gap:9px}.pick select{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;opacity:1;transition:none!important}body:before{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero-subtitle,.hero-actions,.hero-visual{opacity:1!important}} .scores dd{word-break:keep-all}.scores dd span{display:inline-block;margin-right:1em}
+
+#projects{border-top:1px solid var(--line-2)}
+.project-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+.more-projects{align-self:center;font-size:15px;margin-left:8px;color:var(--ink-2)}
+.debug{margin:0 0 42px;padding-top:30px;border-top:1px solid var(--line-2)}
+.debug dl{display:grid;grid-template-columns:9em 1fr;gap:16px}
+.debug h3{font-size:21px}
+@media(max-width:768px){
+ .more-projects{margin:5px 0 0}.debug dl{display:block}.debug dt{margin-top:18px}
+ .nav-links{gap:12px}.nav-links a{font-size:13px}
+}
+@media(max-width:540px){
+ .nav-links a:nth-child(2){display:none}
+ .more-projects{flex-basis:100%}
+}
+@media(max-width:375px){.nav-links{gap:9px}.nav-inner{padding-inline:12px}}main{padding:48px 0 80px}article{scroll-margin-top:12px}</style></head>
+<body><nav id="nav"><div class="nav-inner"><a class="nav-logo" href="./">张<span>百川</span></a><a href="./#projects" class="nav-cta">← 返回项目总览</a></div></nav><main id="main">
+<section id="work" class="folio"><div class="section-inner">
+<div class="section-label">张百川的职教产品案例</div>
+<h1 class="section-title">从教师备课到企业实训</h1>
+<article class="feature" id="knowledge">
+<header><span class="number">01</span><h3>产教融合 AI 知识库</h3><p>产品规划、知识治理与教学智能体</p></header>
+<div>
+<h4>老师找到了答案，还得知道它来自哪一课。</h4>
+<p>在 25 份教师问卷里，有 16 人提到资料分散、查找麻烦。我把备课时最常见的两步放在前面，让教师先找到可用的资料，再回到原文核对。出题、备课和知识导图共用这套资料。</p>
+<dl><dt>资料怎么入库</dt><dd>区分校企共建、岗位标准和教师个人资料，按角色与资源库授权。文档解析后允许校正分块，保留版本和来源。</dd>
+<dt>答案怎么核对</dt><dd>检索增强生成（RAG）把相关片段交给模型，回答附上引用。遇到答非所问，先看有没有取到正确片段，再核对回答是否符合原文。</dd>
+<dt>怎样验收出题</dt><dd>教师指定授课范围、题型、题量和分值。学生拿到试题，教师拿到答案与评分标准，还能逐题对照细目表检查考点和来源。</dd></dl>
+<a class="inline" href="#lab">看一次出题助手复测 <span aria-hidden="true">↓</span></a>
+</div></article>
+<article class="feature" id="platform">
+<header><span class="number">02</span><h3>产教融合教学平台</h3><p>AI 职教工场 2.0　/　平台整体升级</p></header>
+<div>
+<h4>哪些问题值得学校花钱解决？</h4>
+<p>我到院校分别和负责人、一线教师沟通。和负责人谈学校的采购重点与付费意愿，和教师一起梳理从布置实训到评价作品的操作。把两边的需求放在一起，决定哪些功能优先改、哪些页面需要重做。</p><p>这次升级要解决的一个问题是，企业验收了作品，教师还需要知道学生掌握了什么。我把企业订单拆成教学任务，让作品评价能继续用于学生能力画像与岗位推荐。</p>
+<ol class="flow"><li>管理员审核订单</li><li>教师拆分工单</li><li>学生提交作品</li><li>AI 初评</li><li>教师终审</li></ol>
+<dl><dt>如何升级平台</dt><dd>重新梳理师生端功能，调整教学内容和页面布局，重构教师端 6 个教学数据页面。备课和出题接入知识库，实训评价引入 AI 初评。</dd><dt>谁决定成绩</dt><dd>AI 按评分规则给初评建议，教师结合原作复核并确定成绩。两者的分歧可作为下一轮评测样本。</dd>
+<dt>如何推荐岗位</dt><dd>我为 13 个目标岗位设计不同权重，结合经教师确认的作品成绩、考试、学习和订单数据计算匹配度，供教师推荐岗位时参考。</dd>
+<dt>怎样推进版本</dt><dd>从 1.2 版的数据页面重构到 2.0 版整体升级，我负责版本规划、原型与交互设计，协调研发、测试和运营交付，并跟踪教师反馈。</dd></dl>
+</div></article>
+</div></section>
+<section id="lab"><div class="section-inner">
+<div class="section-label">教学出题助手　/　智能体调试与评测</div>
+<h2 class="section-title">24 道题，满分怎么只有 <em>48</em> 分？</h2>
+<p class="lead">一份期末卷要求 24 题、100 分。智能体生成了完整的 24 题，却把后半卷也写成了单选题。这个例子让我把验收拆成三步，分别检查能否交付、是否符合组卷要求、内容能否用于教学。</p>
+<div class="study">
+<div><h3>接口成功，教师没拿到卷子</h3><p>原生 MCP 接口的 18 条出卷请求都返回 HTTP 200，但只提示先选择教材。对照网页端手选教材的流程，我检查了接口参数，发现请求里没有带上教师选定的教材。</p></div>
+<div><h3>改用正文，分段生成</h3><p>我把教材和组卷要求直接放入提示词，关闭工具调用。长卷曾在约 60 秒时超时，于是改为在同一会话按题号分段，依次生成学生卷、教师卷和细目表。</p></div>
+</div>
+<div class="debug">
+<h3>调试时，我先确定哪一步出了问题</h3>
+<dl><dt>固定评测用例</dt><dd>先写明授课范围、题量、总分和预期行为。把“应当出卷”和“应当追问”分开，避免把正确的追问算作失败。</dd>
+<dt>检查函数调用</dt><dd>对照网页选材和接口请求，检查工具列表、入参和返回内容。原生调用缺少选材信息时，先用教材正文做对照，验证模型拿到资料后能否完成任务。</dd>
+<dt>检查 RAG 检索</dt><dd>对于答案缺少依据的用例，先找教材原文，检查文件分片是否把标题、题干和关键依据拆开，再看检索结果是否包含目标片段。只有取到了正确材料，才能进一步判断生成内容是否忠实。</dd>
+<dt>调整提示词</dt><dd>限定教材范围和每段题号，分开生成学生卷、教师卷与细目表。复测时分别核对题量、题型、分值和答案依据，保留异常用例做回归。</dd></dl>
+<p class="small">下方记录来自出题助手的离线对照。正文输入方案不经过知识库检索，不能用来计算 RAG 召回率或证明分片调整的收益。</p></div>
+<div class="run">
+<h3>换一份卷子，逐项核对</h3>
+<p class="small">2026 年 12 月离线复测。以下为脱敏记录，切换用例可在本地重新计算，无需调用模型。</p>
+<div id="replay" hidden>
+<div class="pick"><label for="case">选择用例</label><select id="case"></select><button type="button" id="next">下一例 <span aria-hidden="true">→</span></button></div>
+<div id="result" aria-live="polite" aria-atomic="true"></div>
+</div>
+<noscript><p>开启 JavaScript 可逐条查看记录。18 份细目表中有 17 份总分相符，另 1 份只有 48 分。</p></noscript>
+<details><summary>查看验收方法与计算口径</summary>
+<p>20 条用例包含 18 条出卷任务和 2 条边界测试。单元、期中、期末各 6 条，分别要求 8 题 20 分、16 题 60 分、24 题 100 分。边界测试独立判断，排除在出卷统计之外。</p>
+<p>先检查学生卷、教师卷、细目表是否齐全。再按细目表的题型统计题数，将各题分值相加并与要求比较。为便于展示，将实操、代码阅读和案例题合并统计。题目表述、答案、教材依据仍需教师复核。</p>
+<p>时间是同一用例各次调用耗时之和。两种方案同时改变了资料输入方式、工具调用和输出节奏，不能单独归因于提示词，也不能据此判断线上表现。</p>
+</details></div>
+<div class="takeaway"><h3>我会怎样决定是否上线</h3><p>18 份都交齐了材料，17 份细目表的总分符合要求。缺少教学范围时助手会追问，但遇到不存在的学期仍会继续。我的建议是先校验学期和教材范围，再按题型与分值拦截不合格试卷，最后交给教师审题。原生接口能否正确接收教材，还要单独复测。</p></div>
+</div></section>
+<div class="section-inner"><a class="inline" href="./#projects">← 返回项目总览</a></div></main><script>
+// 每例仅保留调用耗时和细目表的 [题型、单题分值、题数]，不含教材和会话数据。
+const cases = [[[20.6,24.8,10.2],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[18,18.4,9.8],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[14.9,27.3,10.4],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[17.8,15.7,10.1],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[15.6,13.6,10.4],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[23.5,17.3,9.9],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[26,25.2,19.1,25.3,13.8],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[29,29.7,16.1,29.2,12.8],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[23.4,19.6,13.3,20.3,12.3],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[21.9,22.9,8.1,22.5,15],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[27.6,22.6,12.3,18.4,14.6],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[24.4,19.2,14.7,22.8,12.1],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[31.3,30.3,14.1,28.3,15.5],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[37.4,35.3,23.2,33.9,17.7],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[32.1,27.7,17.7,35.1,16.4],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[23.4,23.7,14.5,22,15.7],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[28.8,29.1,21.1,22.9,21],[["单选",2,24]]],[[32.5,23.2,15,31.9,17.7],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]]];
+const plans = [
+  [['单选',2,4],['判断',1,2],['简答',4,1],['其他',6,1]],
+  [['单选',2,8],['判断',2,4],['简答',8,2],['其他',10,2]],
+  [['单选',2,12],['判断',2,6],['简答',6,4],['其他',20,2]]
+];
+const controls = document.querySelector('#case');
+const group = i => Math.floor(i / 6);
+const count = rows => rows.reduce((s, [, , n]) => s + n, 0);
+const total = rows => rows.reduce((s, [, score, n]) => s + score * n, 0);
+const distribution = rows => rows.map(([type, score, n]) => '<span>'+(type === '其他' ? '实操等' : type) + ' ' + n + '×' + score + '分</span>').join('');
+for(let i=0; i<20; i++){
+  const name = i < cases.length ? ['单元测','期中测','期末考试'][group(i)] + ' / ' + count(plans[group(i)]) + ' 题' : ['未说明授课范围','学期不存在'][i-18];
+  controls.add(new Option('T' + String(i+1).padStart(2,'0') + '　' + name, i));
+}
+function renderCase(){
+ const i=controls.selectedIndex, view=document.querySelector('#result');
+ if(i>=cases.length){
+   view.innerHTML=i===18 ?
+   '<h4>符合预期，先向教师追问</h4><p>教师没有交代课程与已授范围。助手先请求补充信息，未自行拟卷。这种情况下，不出卷才是正确行为。</p>' :
+   '<h4>未通过，接受了错误学期</h4><p>课程目录中没有指定学期。助手仍接受请求，随后停在准备阶段。应先校验学期是否存在，提示教师重新选择。</p>';
+   return;
+ }
+ const [times,rows]=cases[i], plan=plans[group(i)];
+ const ok=total(rows)===total(plan) && count(rows)===count(plan) && plan.every(([type,points,n]) => rows.some(r=>r[0]===type && r[1]===points && r[2]===n));
+ const score=(label,list)=>'<div><dt>'+label+'</dt><dd><b>'+count(list)+' 题　'+total(list)+' 分</b><br>'+distribution(list)+'</dd></div>';
+ const parts=times.length===3 ? ['学生卷','教师卷','细目表'] : ['学生卷上','学生卷下','教师卷上','教师卷下','细目表'];
+ view.innerHTML='<dl class="scores">'+score('组卷要求',plan)+score('实际细目表',rows)+'</dl>'+
+ '<h4>'+(ok?'题量、题型分布和总分相符':'总分少了 '+(total(plan)-total(rows))+' 分，需重新组卷')+'</h4>'+
+ '<p>'+(ok?'这份卷子通过了结构检查，仍需核对题干、答案与教材依据。':'第 13 至 24 题延续了前半卷的单选题格式，遗漏了判断、简答和综合题。只数题目会漏掉这个错误。')+'</p>'+
+ '<div class="timing">'+times.map((v,j)=>'<div><span>'+parts[j]+'</span><span class="track"><i style="width:'+v/60*100+'%"></i></span><span>'+v.toFixed(1)+' 秒</span></div>').join('')+'</div>'+
+ '<p class="small">共 '+times.length+' 次调用，累计 '+times.reduce((a,b)=>a+b,0).toFixed(1)+' 秒。每条横线代表 60 秒，分段控制了单次耗时，整卷仍需等待。</p>';
+}
+controls.selectedIndex=16;
+controls.onchange=renderCase;
+document.querySelector('#next').onclick=()=>{controls.selectedIndex=(controls.selectedIndex+1)%controls.length;renderCase()};
+renderCase();
+document.querySelector('#replay').hidden=false;
+</script></body></html>

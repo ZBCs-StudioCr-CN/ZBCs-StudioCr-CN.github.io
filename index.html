@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>function openLab(){if(location.hash==='#lab')location.replace('teaching.html#lab')} openLab();addEventListener('hashchange',openLab);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>张百川的产品作品集｜武汉 AI 产品经理</title>
-<meta name="description" content="张百川的职业教育与医疗产品实践。了解 AI 知识库、产教融合教学平台，教学智能体评测、年轮和 ProtoAgent。">
-<meta property="og:title" content="张百川的 AI 产品作品集">
-<meta property="og:description" content="职教产品升级与智能体复盘，附年轮和 ProtoAgent 项目。">
-<meta property="og:image" content="https://zbcs-studiocr-cn.github.io/images/avatar.png">
-<meta property="og:url" content="https://zbcs-studiocr-cn.github.io/">
-<link rel="icon" href="images/avatar.png">
+<meta name="description" content="张百川的 AI 产品作品集。职业教育、教学智能体、ProtoAgent 原型编辑器与年轮人生纪念图册。">
+<title>张百川 — AI产品经理 | 个人作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════
    WARM EDITORIAL NOIR — 张百川 Portfolio v2
@@ -47,7 +46,7 @@ body {
   line-height: 1.75;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-
+  overflow-x: hidden;
 }
 
 /* ── FILM GRAIN OVERLAY ─────────────────────── */
@@ -58,8 +57,49 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: 0.5;
   pointer-events: none;
-  z-index: 3;
+  z-index: 9999;
   mix-blend-mode: overlay;
+}
+
+/* ── SCROLL PROGRESS ────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 10000;
+  background: transparent;
+}
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--copper), var(--cream));
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ── CURSOR FOLLOWER ────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--copper);
+  pointer-events: none;
+  z-index: 10001;
+  transition: transform 0.15s ease, opacity 0.3s;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.25s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cursor-dot, .cursor-ring { opacity: 0.6; }
 }
 
 /* ── NAVIGATION ─────────────────────────────── */
@@ -419,230 +459,1134 @@ section { position: relative; padding: 100px 0; }
   font-weight: 500;
 }
 
-:root{--serif:Georgia,"Songti SC","STZhongsong","SimSun",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:Consolas,monospace;--copper:#e8a764;--ink-2:#c0b9af;--ink-3:#aea596}
-html{scroll-padding-top:76px}body{overflow-x:visible;font-variant-numeric:tabular-nums}body:before{z-index:3}
-a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:var(--copper)}a:active,button:active{transform:translateY(1px)}
-:focus-visible{outline:2px solid var(--copper);outline-offset:5px}
-.skip{position:fixed;top:-90px;padding:12px;background:var(--bg);z-index:120}.skip:focus{top:10px}
-.nav-links a,.nav-cta{font-size:15px}.nav-logo span,.hero h1 .accent{font-style:normal}
-.hero{min-height:auto;padding:152px 0 90px}.hero h1{font-size:clamp(56px,7vw,92px);letter-spacing:0;line-height:1.2}
-.hero-subtitle{max-width:32em;margin-bottom:26px;font-size:19px;line-height:1.9}
-.hero-visual{justify-self:center}.hero-avatar-wrap{width:278px;height:278px}.hero-avatar{object-position:center}
-.hero-text>small{display:block;letter-spacing:.12em;color:var(--copper);font-weight:600;font-size:16px;margin-bottom:12px}
-.hero-actions{gap:12px}.hero strong{color:var(--ink);white-space:nowrap}
-.hero-deco{background:var(--bg);padding:3px 7px}
-.folio,#experience{border-top:1px solid var(--line-2)}
-.section-label{font-family:var(--sans);font-size:14px;letter-spacing:.12em}
-.section-title{line-height:1.35;font-size:clamp(29px,4vw,45px);max-width:none;margin-bottom:32px;text-wrap:balance}
-.feature,.role,.takeaway{display:grid;gap:5%;grid-template-columns:33% 1fr;padding:46px 0;border-top:1px solid var(--line-2)}
-.feature:last-child{padding-bottom:0}
-.number{display:block;color:var(--copper);font:italic 32px Georgia;margin-bottom:14px}
-h3,h4{font-weight:600;line-height:1.55;text-wrap:pretty}
-.feature h3{font:normal 29px/1.55 var(--serif)}h4,.study h3,.takeaway h3{font-size:21px}
-main p,dd,.role time,.role>span{color:var(--ink-2);margin-top:12px;text-wrap:pretty;line-height:1.95}
-.feature header p{font-size:15px;margin-top:8px}
-dl{margin:26px 0 18px}dt{color:var(--copper);font-size:15px;line-height:1.9}
-.feature dl{display:grid;grid-template-columns:7em 1fr;gap:18px 14px}
-dd,.role p,.takeaway p,.role time,.role>span{margin:0}
-.inline{display:inline-block;color:var(--copper);margin-top:10px;text-decoration-thickness:1px}
-.inline:hover{color:var(--cream)}
-.flow{list-style:none;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;background:var(--bg-3);padding:16px 18px;margin-top:22px}
-.flow li:not(:last-child):after{content:'→';margin-left:12px;color:var(--copper)}
-#lab,footer{background:var(--bg-2);border-top:1px solid var(--line-2)}
-#lab .lead{max-width:46em;font-size:18px}
-.study{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:44px 0}
-.run{background:var(--bg);padding:clamp(22px,4vw,52px);border-top:2px solid var(--copper)}
-.run h3,footer h2{font-size:clamp(22px,3vw,30px)}
-.small{font-size:14px;color:var(--ink-3)}
-.pick{display:flex;gap:12px;align-items:center;margin:26px 0;flex-wrap:wrap}
-select,button{font:inherit;cursor:pointer;border:1px solid var(--line-2);border-radius:5px;padding:10px 14px;color:var(--ink);background:var(--bg-3);max-width:100%}
-select:hover,button:hover{border-color:var(--copper)}button{color:var(--copper)}
-.scores{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line-2);padding:24px 0;gap:24px}
-.scores b{font:normal 28px/1.9 var(--serif);color:var(--ink)}.scores dd{font-size:14px}
-.timing{max-width:740px;margin:24px 0 16px}.timing>div{display:grid;grid-template-columns:5em 1fr 5em;gap:14px;align-items:center;margin:6px 0;font-size:14px}
-.timing span:last-child{text-align:right}.track{background:var(--bg-3);height:6px}.track i{height:100%;display:block;background:var(--copper)}
-details{border-top:1px solid var(--line-2);margin-top:24px;padding-top:18px}
-summary{cursor:pointer;color:var(--cream)}.takeaway{margin-top:42px;padding-bottom:0}
-.role{grid-template-columns:18% 28% 1fr;gap:3%;padding:26px 0}
-.role h3{font-size:17px}.role time,.role>span,.role p{font-size:15px}.role strong{font-weight:500;color:var(--ink)}
-footer{padding:58px 0 28px}.end{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin-top:48px}.end span{margin-right:auto}
-@media(max-width:960px){
- .hero-inner{grid-template-columns:1fr 210px;gap:22px}.hero-avatar-wrap{width:180px;height:180px}
- .feature,.takeaway,.role{grid-template-columns:1fr;gap:16px}.role{gap:6px}.feature header p{margin:2px 0 8px}.number{font-size:24px;margin-bottom:6px}
+/* ── REVEAL ANIMATION ───────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media(max-width:768px){
- .nav-links{display:flex;gap:16px}.nav-links a,.nav-cta{font-size:14px}.nav-logo{font-size:20px}.nav-cta{padding:5px 10px}.nav-cta svg{display:none}
- nav{padding:14px 0}.hero{padding:112px 0 60px}.hero-inner{display:block;padding:0 24px}.hero-visual{position:absolute;right:24px;top:0}.hero-avatar-wrap{width:88px;height:88px}.hero-avatar-wrap:after,.hero-avatar-wrap:before{display:none}
- .hero-text>small{font-size:14px}.hero h1{font-size:48px}.hero-subtitle,.lead,#lab .lead{font-size:17px}
- .hero-actions a{padding:12px 17px}.study,.scores{grid-template-columns:1fr;gap:24px}.feature dl{display:block}.feature dt{margin-top:16px}.feature h3{font-size:26px}.feature{padding:30px 0}.feature h4,.study h3{font-size:19px}
- .run{margin-inline:-10px}.pick label{width:100%}.pick select{flex:1;min-width:0}.pick select,.pick button{font-size:14px;padding:12px 7px}.timing>div{gap:6px;font-size:13px}
- .scores{gap:12px}.scores b{font-size:23px}.end span{width:100%}.flow{padding:12px}.nav-inner{padding:0 18px}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
-@media(max-width:540px){.nav-links a:last-child{display:none}.nav-links{gap:13px}.hero-text>small{letter-spacing:.05em}}
-@media(max-width:375px){.hero-avatar-wrap{width:68px;height:68px}.hero-text>small{letter-spacing:0}.hero h1{font-size:42px}.hero-actions a{padding:11px}.nav-links{gap:9px}.pick select{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;opacity:1;transition:none!important}body:before{opacity:.3}}
-@media(prefers-reduced-motion:reduce){.hero h1,.hero-subtitle,.hero-actions,.hero-visual{opacity:1!important}} .scores dd{word-break:keep-all}.scores dd span{display:inline-block;margin-right:1em}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
 
-#projects{border-top:1px solid var(--line-2)}
-.project-links{display:flex;flex-wrap:wrap;gap:4px 24px}
-.more-projects{align-self:center;font-size:15px;margin-left:8px;color:var(--ink-2)}
-.debug{margin:0 0 42px;padding-top:30px;border-top:1px solid var(--line-2)}
-.debug dl{display:grid;grid-template-columns:9em 1fr;gap:16px}
-.debug h3{font-size:21px}
+/* ── ABOUT ──────────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+.about-text p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+}
+.about-text p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.about-text .marker {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--copper);
+  font-weight: 500;
+}
+.about-text .highlight {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--copper);
+  padding-bottom: 1px;
+}
+.skills-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  position: sticky;
+  top: 100px;
+}
+.skills-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+  transition: all 0.25s;
+  cursor: default;
+}
+.skill-badge:hover {
+  border-color: var(--copper);
+  color: var(--copper);
+  background: var(--copper-dim);
+  transform: translateY(-2px);
+}
+
+/* ── EXPERIENCE ─────────────────────────────── */
+.exp-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.exp-tabs::-webkit-scrollbar { display: none; }
+.exp-tab {
+  flex: 1;
+  min-width: 140px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 12px 10px 14px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.exp-tab .co {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.exp-tab .yr {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.exp-tab:hover {
+  color: var(--ink-2);
+}
+.exp-tab.active {
+  color: var(--copper);
+  border-bottom-color: var(--copper);
+}
+.exp-viewport {
+  overflow: hidden;
+  transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.exp-track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.exp-item {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .exp-tab { flex: 0 0 auto; min-width: 118px; }
+  .exp-tab .co { font-size: 13px; }
+}
+.exp-card {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px 28px;
+  transition: all 0.3s;
+}
+.exp-card:hover {
+  border-color: var(--line-2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.exp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.exp-head h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.exp-head .company {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.exp-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.exp-date .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.exp-date .dot.inactive { background: var(--ink-3); }
+.exp-bullets {
+  list-style: none;
+  padding: 0;
+}
+.exp-bullets li {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.7;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.exp-bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--copper);
+}
+
+/* ── FEATURED WORK ──────────────────────────── */
+.work-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.work-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.work-card:nth-child(even) {
+  grid-template-columns: 1fr 1fr;
+  direction: rtl;
+}
+.work-card:nth-child(even) > * { direction: ltr; }
+@media (max-width: 768px) {
+  .work-card, .work-card:nth-child(even) {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+}
+.work-card:hover {
+  border-color: rgba(212, 132, 58, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 40px var(--copper-dim);
+}
+.work-img {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+.work-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card:hover .work-img img {
+  transform: scale(1.05);
+}
+.work-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 50%, rgba(14, 13, 11, 0.3) 100%);
+  pointer-events: none;
+}
+.work-tag {
+  position: absolute;
+  top: 20px; left: 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 13, 11, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--copper);
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+.work-body {
+  padding: 36px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.work-body h4 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.work-roles {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--copper);
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+.work-desc {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.ability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.ability-tag {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.origin-block {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--bg-3);
+  border-radius: 10px;
+  border-left: 3px solid var(--copper);
+}
+.origin-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--copper);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+.origin-text {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.origin-need {
+  font-size: 13px;
+  color: var(--sage);
+  line-height: 1.6;
+  display: block;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.origin-need::before {
+  content: '需求痛点 · ';
+  font-weight: 700;
+  color: var(--cream);
+  opacity: 0.6;
+}
+.work-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--copper);
+  font-weight: 500;
+  margin-top: auto;
+  transition: gap 0.25s;
+}
+.work-card:hover .work-arrow { gap: 14px; }
+.work-arrow svg {
+  width: 16px; height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ── EDUCATION ──────────────────────────────── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 800px;
+}
+@media (max-width: 700px) { .edu-grid { grid-template-columns: 1fr; } }
+.edu-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  transition: all 0.3s;
+}
+.edu-card:hover {
+  border-color: var(--copper);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+.edu-card h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.edu-card p {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+.edu-level {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--copper-dim);
+  font-size: 12px;
+  color: var(--copper);
+  font-weight: 500;
+}
+
+/* ── PROJECTS LIST ──────────────────────────── */
+.proj-section { max-width: 900px; }
+.proj-group { margin-bottom: 48px; }
+.proj-group-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.proj-items { display: flex; flex-direction: column; }
+.proj-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s;
+  gap: 16px;
+}
+.proj-item:hover {
+  padding-left: 16px;
+  border-bottom-color: var(--copper);
+}
+.proj-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.proj-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-3);
+  min-width: 28px;
+}
+.proj-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 400;
+}
+.proj-item:hover .proj-name { color: var(--copper); }
+.proj-right { display: flex; align-items: center; gap: 12px; }
+.proj-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sage-dim);
+  color: var(--sage);
+  font-weight: 500;
+}
+.proj-arrow {
+  width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  transition: all 0.25s;
+}
+.proj-item:hover .proj-arrow {
+  border-color: var(--copper);
+  background: var(--copper-dim);
+  transform: rotate(-45deg);
+}
+.proj-arrow svg { width: 12px; height: 12px; stroke: var(--ink-2); fill: none; stroke-width: 2; }
+.proj-item:hover .proj-arrow svg { stroke: var(--copper); }
+
+/* ── CTA ────────────────────────────────────── */
+.cta {
+  text-align: center;
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, var(--copper-glow) 0%, transparent 60%);
+  filter: blur(80px);
+  transform: translate(-50%, -50%);
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.cta h2 em { font-style: italic; color: var(--copper); }
+.cta p {
+  font-size: 18px;
+  color: var(--ink-2);
+  max-width: 500px;
+  margin: 0 auto 36px;
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+  text-align: center;
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+.footer-logo span { color: var(--copper); font-style: italic; }
+.footer-copy {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+.footer-links a {
+  font-size: 13px;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--copper); }
+
+/* ── EMAIL MODAL ────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 13, 11, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+.modal {
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  padding: 48px 40px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  transform: scale(0.95);
+  transition: transform 0.3s;
+}
+.modal-overlay.show .modal { transform: scale(1); }
+.modal h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.modal p {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+}
+.modal-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--copper-dim);
+  border: 1px solid var(--copper);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--copper);
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: all 0.25s;
+}
+.modal-email:hover {
+  background: var(--copper);
+  color: var(--bg);
+}
+.modal-close {
+  font-size: 14px;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: var(--ink); }
+
+/* Project links and screenshot sizing */
+.work-card {scroll-margin-top:94px}
+.work-card > .work-img {display:flex;align-items:center;justify-content:center;padding:58px 5% 38px;background:#302c26}
+#protoagent .work-img {background:linear-gradient(150deg,#183b37,#0f2321)}
+#nianlun .work-img {background:linear-gradient(150deg,#45211a,#281814)}
+.work-card .work-img img {height:auto;object-fit:contain;display:block;border-radius:9px;box-shadow:0 18px 36px #0005}
+.work-card .work-img:after{background:none}
+.work-card .ability-tag{color:var(--ink-2)}
+.project-actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.project-actions a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center;margin-top:0}
+.project-actions a:not(.work-arrow){font-size:14px;color:var(--ink-2)}
+.project-actions a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:5px}
 @media(max-width:768px){
- .more-projects{margin:5px 0 0}.debug dl{display:block}.debug dt{margin-top:18px}
- .nav-links{gap:12px}.nav-links a{font-size:13px}
+ .work-card>.work-img{min-height:0;padding:56px 6% 24px}
+ .work-img>.work-tag{top:14px;left:6%;padding:4px 10px}
+ .work-card .work-body{padding:24px 21px}
+ .work-card .work-body h4{font-size:23px}
+ .project-actions{gap:4px 16px}
+ .modal{padding:30px 12px}.modal-email{font-size:14px;padding:12px 8px}
 }
-@media(max-width:540px){
- .nav-links a:nth-child(2){display:none}
- .more-projects{flex-basis:100%}
+@media(max-width:359px){
+ .hero-actions{gap:10px}.hero-actions a{padding:13px 14px}
+ .hero-inner{padding:0 24px}.hero-avatar-wrap{max-width:72vw;max-height:72vw}
 }
-@media(max-width:375px){.nav-links{gap:9px}.nav-inner{padding-inline:12px}}</style></head>
-<body id="top"><a class="skip" href="#main">跳到产品案例</a>
-<nav id="nav" aria-label="主导航"><div class="nav-inner">
-<a href="#top" class="nav-logo">张<span>百川</span></a>
-<div class="nav-links"><a href="#work">产品案例</a><a href="#lab">智能体评测</a><a href="#projects">个人项目</a><a href="#experience">职业经历</a></div>
-<a href="#contact" class="nav-cta">联系我</a></div></nav>
-<header class="hero" id="about"><div class="hero-inner"><div class="hero-text">
-<small>武汉　/　AI 产品经理</small>
-<h1>张<span class="accent">百川</span></h1>
-<p class="hero-subtitle">我为职业院校设计 AI 教学产品，帮助教师从教材出题、评阅实训作品，再把学生的表现与岗位要求联系起来。</p>
-<p class="hero-subtitle">我主导了职教 AI 知识库与产教融合教学平台升级。升级后，公司在武汉两所职业院校的相关项目中标，<strong>合计约 110 万元。</strong></p>
-<div class="hero-actions"><a class="btn-primary" href="#work">查看产品案例 ↓</a><a class="btn-ghost" href="#lab">看 20 条评测</a><a class="more-projects" href="#projects">年轮与 ProtoAgent ↓</a></div></div>
-<div class="hero-visual">
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.reveal,.hero-tag,.hero h1,.hero-subtitle,.hero-meta,.hero-actions,.hero-visual{opacity:1;animation:none;transform:none;transition:none}
+ .hero-avatar-wrap:before,.hero-avatar-wrap:after,.hero:before,.hero:after,.dot{animation:none!important}
+ .cursor-dot,.cursor-ring{display:none}
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+
+<!-- Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">张<span>百川</span></a>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#experience">经历</a>
+      <a href="#work">作品</a>
+      <a href="#education">教育</a>
+      <a href="#projects">项目</a>
+    </div>
+    <a href="javascript:void(0)" onclick="showEmailModal()" class="nav-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      联系我
+    </a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        当前在职 · 可接受交流
+      </div>
+      <h1>张<span class="accent">百川</span></h1>
+      <p class="hero-subtitle">
+        一名深耕教育垂直领域的 <em>AI产品经理</em> — 具备医疗教育产品 0-1 全生命周期管理经验，善于将 AI 技术与教育场景深度融合，驱动产品创新。
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          武汉
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          7+ 年经验
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          AI · 教育 · 医疗
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg>
+          查看作品
+        </a>
+        <a href="javascript:void(0)" onclick="showEmailModal()" class="btn-ghost">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          联系我
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
       <div class="hero-avatar-wrap">
         <img class="hero-avatar" src="images/avatar.png" alt="张百川">
-        <span class="hero-deco hero-deco-1">WUHAN</span>
-        <span class="hero-deco hero-deco-2">2026</span>
+        <span class="hero-deco hero-deco-1">AI · EDU · MED</span>
+        <span class="hero-deco hero-deco-2">2026 / PORTFOLIO</span>
       </div>
     </div>
   </div>
-</header>
-<main id="main">
-<section id="work" class="folio"><div class="section-inner">
-<div class="section-label">产品案例</div>
-<h2 class="section-title">从教师备课到企业实训</h2>
-<article class="feature">
-<header><span class="number">01</span><h3>产教融合 AI 知识库</h3><p>产品规划、知识治理与教学智能体</p></header>
-<div>
-<h4>老师找到了答案，还得知道它来自哪一课。</h4>
-<p>在 25 份教师问卷里，有 16 人提到资料分散、查找麻烦。我把备课时最常见的两步放在前面，让教师先找到可用的资料，再回到原文核对。出题、备课和知识导图共用这套资料。</p>
-<dl><dt>资料怎么入库</dt><dd>区分校企共建、岗位标准和教师个人资料，按角色与资源库授权。文档解析后允许校正分块，保留版本和来源。</dd>
-<dt>答案怎么核对</dt><dd>检索增强生成（RAG）把相关片段交给模型，回答附上引用。遇到答非所问，先看有没有取到正确片段，再核对回答是否符合原文。</dd>
-<dt>怎样验收出题</dt><dd>教师指定授课范围、题型、题量和分值。学生拿到试题，教师拿到答案与评分标准，还能逐题对照细目表检查考点和来源。</dd></dl>
-<a class="inline" href="#lab">看一次出题助手复测 <span aria-hidden="true">↓</span></a>
-</div></article>
-<article class="feature">
-<header><span class="number">02</span><h3>产教融合教学平台</h3><p>AI 职教工场 2.0　/　平台整体升级</p></header>
-<div>
-<h4>哪些问题值得学校花钱解决？</h4>
-<p>我到院校分别和负责人、一线教师沟通。和负责人谈学校的采购重点与付费意愿，和教师一起梳理从布置实训到评价作品的操作。把两边的需求放在一起，决定哪些功能优先改、哪些页面需要重做。</p><p>这次升级要解决的一个问题是，企业验收了作品，教师还需要知道学生掌握了什么。我把企业订单拆成教学任务，让作品评价能继续用于学生能力画像与岗位推荐。</p>
-<ol class="flow"><li>管理员审核订单</li><li>教师拆分工单</li><li>学生提交作品</li><li>AI 初评</li><li>教师终审</li></ol>
-<dl><dt>如何升级平台</dt><dd>重新梳理师生端功能，调整教学内容和页面布局，重构教师端 6 个教学数据页面。备课和出题接入知识库，实训评价引入 AI 初评。</dd><dt>谁决定成绩</dt><dd>AI 按评分规则给初评建议，教师结合原作复核并确定成绩。两者的分歧可作为下一轮评测样本。</dd>
-<dt>如何推荐岗位</dt><dd>我为 13 个目标岗位设计不同权重，结合经教师确认的作品成绩、考试、学习和订单数据计算匹配度，供教师推荐岗位时参考。</dd>
-<dt>怎样推进版本</dt><dd>从 1.2 版的数据页面重构到 2.0 版整体升级，我负责版本规划、原型与交互设计，协调研发、测试和运营交付，并跟踪教师反馈。</dd></dl>
-</div></article>
-</div></section>
-<section id="lab"><div class="section-inner">
-<div class="section-label">教学出题助手　/　智能体调试与评测</div>
-<h2 class="section-title">24 道题，满分怎么只有 <em>48</em> 分？</h2>
-<p class="lead">一份期末卷要求 24 题、100 分。智能体生成了完整的 24 题，却把后半卷也写成了单选题。这个例子让我把验收拆成三步，分别检查能否交付、是否符合组卷要求、内容能否用于教学。</p>
-<div class="study">
-<div><h3>接口成功，教师没拿到卷子</h3><p>原生 MCP 接口的 18 条出卷请求都返回 HTTP 200，但只提示先选择教材。对照网页端手选教材的流程，我检查了接口参数，发现请求里没有带上教师选定的教材。</p></div>
-<div><h3>改用正文，分段生成</h3><p>我把教材和组卷要求直接放入提示词，关闭工具调用。长卷曾在约 60 秒时超时，于是改为在同一会话按题号分段，依次生成学生卷、教师卷和细目表。</p></div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">关于我</div>
+    <h2 class="section-title reveal reveal-delay-1">将 AI 技术转化为<br><em>真实的教育产品力</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-delay-2">
+        <p>
+          你好，我是 <span class="marker">张百川</span> — 一名 <span class="highlight">AI产品经理</span>，专注于教育垂直领域的产品创新与落地。
+        </p>
+        <p>
+          现任武汉华工智云 AI 产品经理，曾在金英杰医学、康圣环球和北京贝瑞和康工作。从医院培训到职业院校实训，我一直在做和教学、服务相关的产品。
+        </p>
+        <p>
+          我主导了<span class="highlight">职教 AI 知识库与产教融合教学平台</span>的升级。线下走访院校负责人和教师后，我把学校的采购需求与老师的日常问题放在一起，重新规划师生端的功能、页面和 AI 教学流程。升级后，公司在武汉两所职业院校的相关项目中标，合计约 <span class="highlight">110 万元</span>。</p>
+        <p>
+          工作之外，我创办了年轮，也在做一款让 AI 持续编辑交互原型的工具 ProtoAgent。
+        </p>
+      </div>
+      <div class="skills-card reveal reveal-delay-3">
+        <div class="skills-title">核心技能 / Core Skills</div>
+        <div class="skills-list">
+          <span class="skill-badge">AI产品管理</span>
+          <span class="skill-badge">教育垂直领域</span>
+          <span class="skill-badge">医疗信息化</span>
+          <span class="skill-badge">RAG / Agent 设计</span>
+          <span class="skill-badge">LLM 应用落地</span>
+          <span class="skill-badge">需求分析与PRD</span>
+          <span class="skill-badge">数据可视化分析</span>
+          <span class="skill-badge">跨部门协同</span>
+          <span class="skill-badge">产品0-1搭建</span>
+          <span class="skill-badge">vibe coding</span>
+          <span class="skill-badge">教学管理</span>
+          <span class="skill-badge">BI / SQL / Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label reveal">职业经历</div>
+    <h2 class="section-title reveal reveal-delay-1">7年深耕<br>从客服管理到<em>AI产品</em></h2>
+    <div class="exp-tabs reveal reveal-delay-2" role="tablist">
+      <button class="exp-tab active" role="tab" data-idx="0">
+        <span class="co">华工智云</span>
+        <span class="yr">2026.3 – 至今</span>
+      </button>
+      <button class="exp-tab" role="tab" data-idx="1">
+        <span class="co">金英杰医学</span>
+        <span class="yr">2024.5 – 2026.3</span>
+      </button>
+      <button class="exp-tab" role="tab" data-idx="2">
+        <span class="co">康圣环球</span>
+        <span class="yr">2022.5 – 2024.5</span>
+      </button>
+      <button class="exp-tab" role="tab" data-idx="3">
+        <span class="co">贝瑞和康</span>
+        <span class="yr">2019.10 – 2022.5</span>
+      </button>
+    </div>
+    <div class="exp-viewport reveal reveal-delay-2" id="expViewport">
+      <div class="exp-track" id="expTrack">
+      <div class="exp-item">
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <h4>AI 产品经理</h4>
+              <span class="company">武汉华工智云科技有限公司</span>
+            </div>
+            <div class="exp-date"><span class="dot"></span>2026.3 – 至今 · 武汉</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>走访院校负责人和一线教师，根据校方付费意愿与实训教学需求，确定平台升级范围和版本优先级。</li>
+            <li>主导 AI 职教工场 2.0 整体升级，调整教学内容和师生端操作流程，重构教师端 6 个教学数据页面。</li>
+            <li>设计职教私有知识库，支持分库授权、文档解析、检索问答和引用溯源，落地备课、出题等 6 个教学智能体。</li>
+            <li>建立离线评测集，排查失败用例，优化提示词、函数调用、文件分片和 RAG 检索策略。</li>
+            <li>设计 AI 初评与教师终审流程，为 13 个目标岗位制定匹配规则，将作品评价结果用于学生能力画像和岗位推荐。</li>
+            <li>两款产品升级后，公司在武汉两所职业院校的相关项目中标，合计约 110 万元。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <h4>临床教育项目负责人</h4>
+              <span class="company">金英杰医学 · 人民医学网</span>
+            </div>
+            <div class="exp-date"><span class="dot inactive"></span>2024.5 – 2026.3 · 武汉</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>主导临床医学教育项目从零到一搭建，1 年内实现从 0 到 60 万课程业绩突破，累计服务湖北省 20 余家重点医院及卫生机构</li>
+            <li>牵头医疗教育信息化解决方案，设计智能题库、在线课程与 AI 模拟考试系统，将 RAG 知识库与大模型能力融入医学培训场景</li>
+            <li>在合作医院部署学习分析系统，支持考后复盘。该院执业医师考核通过率由 61% 提升至 89%（提高 28 个百分点）</li>
+            <li>通过 SQL、Python 完成多维度数据采集分析并输出可视化报告，C 端数据引流效率月同比提升 25%</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <h4>项目经理</h4>
+              <span class="company">康圣环球</span>
+            </div>
+            <div class="exp-date"><span class="dot inactive"></span>2022.5 – 2024.5 · 武汉</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>牵头医疗检测服务数字化升级项目，联合 4 个部门梳理业务痛点，完成「在线下单 – 物流追踪 – 电子报告 – 满意度评价」全流程闭环设计</li>
+            <li>主导开发标准化服务 APP，覆盖订单录入、进度跟踪、产品检索与客户服务核心场景，实现从需求规划到落地交付的全周期管理</li>
+            <li>协调分子公司、医院、研发、物流多端资源，建立跨部门协作机制，输出深度业务分析报告推动产品持续优化</li>
+            <li>设计部门人员绩效体系及年度预算方案，保障产品运营效率与团队战斗力</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <h4>客服管理</h4>
+              <span class="company">北京贝瑞和康</span>
+            </div>
+            <div class="exp-date"><span class="dot inactive"></span>2019.10 – 2022.5 · 北京</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>全面负责销售订单全流程跟踪与客户服务，处理异常订单及售前售后咨询，建立高效客户需求响应机制</li>
+            <li>对接生产、物流、财务等多部门，保障跨部门协同效率，持续优化客户服务体验</li>
+            <li>每日统计销售及客户行为数据，整合形成日 / 周 / 月可视化报告，为业务决策及流程优化提供数据支撑</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Work -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-label reveal">精选作品</div>
+    <h2 class="section-title reveal reveal-delay-1">代表性<em>项目</em></h2>
+
+    <div class="work-grid">
+      <article id="protoagent" class="work-card reveal">
+        <a class="work-img" href="protoagent-tests.html" aria-label="查看 ProtoAgent 测试详情">
+          <span class="work-tag">AI · 原型设计</span>
+          <img src="images/proto.jpg" loading="lazy" width="1280" height="860" alt="ProtoAgent 生成的教师知识库，展示课程卡片、搜索与收藏">
+        </a>
+        <div class="work-body">
+          <h4>ProtoAgent</h4>
+          <span class="work-roles">AI 交互原型生成工具 · 产品设计与开发</span>
+          <p class="work-desc">描述需求，AI 就能选取组件、搭建页面并连接交互。评审后可以在同一份原型上继续改，先预览影响范围，再决定是否保存。</p>
+          <div class="ability-tags">
+            <span class="ability-tag">组件复用</span><span class="ability-tag">MCP</span><span class="ability-tag">局部编辑</span><span class="ability-tag">自动化验收</span>
+          </div>
+          <div class="origin-block">
+            <span class="origin-label">诞生背景</span>
+            <p class="origin-text">原型评审时，最常见的要求是“只改这里”。比如把首页的“新建知识库”改成“创建知识库”，弹窗里同样的文字要保留。</p>
+            <span class="origin-need">改完一个字，怎样确认其他组件、页面跳转和操作流程都没有受影响？</span>
+          </div>
+          <div class="project-actions">
+            <a class="work-arrow" href="protoagent-tests.html">测试详情 <svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="https://zbcs-studiocr-cn.github.io/ProtoAgent/" target="_blank" rel="noopener">体验原型 ↗</a>
+            <a href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+      <article id="nianlun" class="work-card reveal">
+        <a class="work-img" target="_blank" rel="noreferrer" href="http://124.222.132.74/" aria-label="访问年轮官网">
+          <span class="work-tag">AI · 家庭故事</span>
+          <img src="images/album.jpg" loading="lazy" width="1280" height="860" alt="年轮官网截图，AI 剧情演绎中的父女翻看人生纪念图册">
+        </a>
+        <div class="work-body">
+          <h4>年轮 · 人生纪念图册</h4>
+          <span class="work-roles">项目创始人 · 产品设计与制作流程</span>
+          <p class="work-desc">年轮帮助一家人收集老照片，录下长辈亲口讲述的往事。AI 辅助整理，人工核对人物、时间和事件，最后做成网页长卷、纪念图册或影片。</p>
+          <div class="ability-tags">
+            <span class="ability-tag">家庭档案</span><span class="ability-tag">语音转写</span><span class="ability-tag">照片整理</span><span class="ability-tag">图册制作</span>
+          </div>
+          <div class="origin-block">
+            <span class="origin-label">诞生背景</span>
+            <p class="origin-text">一张老照片，孩子认得出父母，却未必知道他们当时住在哪儿、在做什么。我创办年轮，想让照片背后的故事也能传给下一代。</p>
+            <span class="origin-need">照片散在家人手里，往事藏在长辈的讲述里。做一本寿礼，需要让一家人都能参与补充和核对。</span>
+          </div>
+          <div class="project-actions"><a class="work-arrow" target="_blank" rel="noreferrer" href="http://124.222.132.74/">访问年轮官网 <svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label reveal">教育经历</div>
+    <h2 class="section-title reveal reveal-delay-1">学历<em>背景</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <h4>工商管理</h4>
+        <p>武汉科技大学</p>
+        <span class="edu-level">成人本科</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-1">
+        <h4>电子信息工程</h4>
+        <p>武汉软件工程职业学院</p>
+        <span class="edu-level">全日制大专(统招)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label reveal">项目总览</div>
+    <h2 class="section-title reveal reveal-delay-1">更多<em>项目</em></h2>
+    <div class="proj-section">
+      <div class="proj-group reveal">
+        <div class="proj-group-label">企业项目案例</div>
+        <div class="proj-items">
+          <a href="teaching.html#knowledge" class="proj-item">
+            <div class="proj-left"><span class="proj-num">01</span><span class="proj-name">产教融合 AI 知识库</span></div>
+            <div class="proj-right"><div class="proj-arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+          </a>
+          <a href="teaching.html#platform" class="proj-item">
+            <div class="proj-left"><span class="proj-num">02</span><span class="proj-name">产教融合教学平台整体升级</span></div>
+            <div class="proj-right"><div class="proj-arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+          </a>
+          <a href="teaching.html#lab" class="proj-item">
+            <div class="proj-left"><span class="proj-num">03</span><span class="proj-name">教学出题助手 · 智能体调试与 20 条评测</span></div>
+            <div class="proj-right"><div class="proj-arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+          </a>
+        </div>
+      </div>
+      <div class="proj-group reveal">
+        <div class="proj-group-label">个人项目</div>
+        <div class="proj-items">
+          <a href="protoagent-tests.html" class="proj-item">
+            <div class="proj-left"><span class="proj-num">01</span><span class="proj-name">ProtoAgent · 交互原型测试详情</span></div>
+            <div class="proj-right"><div class="proj-arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+          </a>
+          <a href="http://124.222.132.74/" class="proj-item">
+            <div class="proj-left"><span class="proj-num">02</span><span class="proj-name">年轮 · 人生纪念图册</span></div>
+            <div class="proj-right"><div class="proj-arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="section-inner">
+    <div class="cta-inner reveal">
+      <h2>有<em>合作</em>想法?</h2>
+      <p>无论是 AI 产品咨询、教育信息化方案，还是项目合作 — 欢迎来聊。</p>
+      <a href="javascript:void(0)" onclick="showEmailModal()" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg>
+        联系我
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">张<span>百川</span></div>
+    <div class="footer-copy">2026 © 张百川个人作品集 — 保留所有权利</div>
+    <div class="footer-links">
+      <a href="https://github.com/ZBCs-StudioCr-CN" target="_blank">GitHub</a>
+      <a href="javascript:void(0)" onclick="showEmailModal()">Email</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Email Modal -->
+<div class="modal-overlay" id="emailModal" onclick="if(event.target===this)hideEmailModal()">
+  <div class="modal">
+    <h3>联系我</h3>
+    <p>期待与你的交流 — 发邮件给我吧</p>
+    <a href="mailto:m15827442533@163.com" class="modal-email">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      m15827442533@163.com
+    </a>
+    <br>
+    <span role="button" tabindex="0" onkeydown="if(event.key==='Enter')hideEmailModal()" class="modal-close" onclick="hideEmailModal()">关闭</span>
+  </div>
 </div>
-<div class="debug">
-<h3>调试时，我先确定哪一步出了问题</h3>
-<dl><dt>固定评测用例</dt><dd>先写明授课范围、题量、总分和预期行为。把“应当出卷”和“应当追问”分开，避免把正确的追问算作失败。</dd>
-<dt>检查函数调用</dt><dd>对照网页选材和接口请求，检查工具列表、入参和返回内容。原生调用缺少选材信息时，先用教材正文做对照，验证模型拿到资料后能否完成任务。</dd>
-<dt>检查 RAG 检索</dt><dd>对于答案缺少依据的用例，先找教材原文，检查文件分片是否把标题、题干和关键依据拆开，再看检索结果是否包含目标片段。只有取到了正确材料，才能进一步判断生成内容是否忠实。</dd>
-<dt>调整提示词</dt><dd>限定教材范围和每段题号，分开生成学生卷、教师卷与细目表。复测时分别核对题量、题型、分值和答案依据，保留异常用例做回归。</dd></dl>
-<p class="small">下方记录来自出题助手的离线对照。正文输入方案不经过知识库检索，不能用来计算 RAG 召回率或证明分片调整的收益。</p></div>
-<div class="run">
-<h3>换一份卷子，逐项核对</h3>
-<p class="small">2026 年 12 月离线复测。以下为脱敏记录，切换用例可在本地重新计算，无需调用模型。</p>
-<div id="replay" hidden>
-<div class="pick"><label for="case">选择用例</label><select id="case"></select><button type="button" id="next">下一例 <span aria-hidden="true">→</span></button></div>
-<div id="result" aria-live="polite" aria-atomic="true"></div>
-</div>
-<noscript><p>开启 JavaScript 可逐条查看记录。18 份细目表中有 17 份总分相符，另 1 份只有 48 分。</p></noscript>
-<details><summary>查看验收方法与计算口径</summary>
-<p>20 条用例包含 18 条出卷任务和 2 条边界测试。单元、期中、期末各 6 条，分别要求 8 题 20 分、16 题 60 分、24 题 100 分。边界测试独立判断，排除在出卷统计之外。</p>
-<p>先检查学生卷、教师卷、细目表是否齐全。再按细目表的题型统计题数，将各题分值相加并与要求比较。为便于展示，将实操、代码阅读和案例题合并统计。题目表述、答案、教材依据仍需教师复核。</p>
-<p>时间是同一用例各次调用耗时之和。两种方案同时改变了资料输入方式、工具调用和输出节奏，不能单独归因于提示词，也不能据此判断线上表现。</p>
-</details></div>
-<div class="takeaway"><h3>我会怎样决定是否上线</h3><p>18 份都交齐了材料，17 份细目表的总分符合要求。缺少教学范围时助手会追问，但遇到不存在的学期仍会继续。我的建议是先校验学期和教材范围，再按题型与分值拦截不合格试卷，最后交给教师审题。原生接口能否正确接收教材，还要单独复测。</p></div>
-</div></section>
-<section id="projects"><div class="section-inner">
-<div class="section-label">个人项目</div>
-<h2 class="section-title">年轮与 ProtoAgent</h2>
-<article class="feature" id="nianlun">
-<header><span class="number">01</span><h3>年轮</h3><p>项目创始人　/　家庭人生档案</p></header>
-<div><h4>把长辈的故事做成一本能送出去的书</h4>
-<p>老照片在不同家人手里，照片背后的故事却可能只有长辈知道。我创办年轮，让一家人可以一起补充照片和口述，按人生阶段整理成故事。</p>
-<p>我负责产品设计与制作流程。家人提供素材，AI 辅助整理，人工核对人物、年代和事件，再制作成网页长卷、纪念图册或影片。</p>
-<a class="inline" href="http://124.222.132.74/" rel="noreferrer">访问年轮官网，查看长卷样例 ↗</a>
-</div></article>
-<article class="feature" id="protoagent">
-<header><span class="number">02</span><h3>ProtoAgent</h3><p>AI 交互原型生成工具</p></header>
-<div><h4>让 AI 在同一份原型上继续修改</h4>
-<p>产品评审后，常常只需要改一个入口。比如把首页的“新建知识库”改成“创建知识库”，弹窗标题要保留，搜索和收藏也得照常使用。</p>
-<p>我用 ProtoAgent 把页面拆成可复用的组件。AI 通过 MCP 或命令行选择组件、搭建页面、连接交互。下一轮可以限定修改的节点，先预览影响，再验证操作流程，必要时回滚。</p>
-<div class="project-links"><a class="inline" href="https://zbcs-studiocr-cn.github.io/ProtoAgent/">体验生成的教师知识库原型 ↗</a><a class="inline" href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent">项目源码与使用说明 ↗</a></div>
-</div></article></div></section>
-<section id="experience"><div class="section-inner">
-<div class="section-label">职业经历</div>
-<h2 class="section-title">从医疗服务到教学产品</h2>
-<div class="role"><time>2026.03 至今</time><h3>武汉华工智云科技有限公司</h3><p><strong>AI 产品经理</strong>　负责职教知识库与产教融合教学平台升级，从校方需求调研、原型评审到智能体验收与版本交付。</p></div>
-<div class="role"><time>2024.05 – 2026.03</time><h3>金英杰医学（人民医学网）</h3><p><strong>临床教育项目负责人</strong>　从零搭建临床医学教育项目，为湖北 20 余家医疗机构提供课程与考核服务，首年课程业绩 60 万元。</p></div>
-<div class="role"><time>2022.05 – 2024.05</time><h3>康圣环球</h3><p><strong>项目经理</strong>　协同 4 个部门推动医疗检测服务 App 上线，整合下单、物流跟踪、报告查询和服务评价。</p></div>
-<div class="role"><time>2019.10 – 2022.05</time><h3>北京贝瑞和康</h3><p><strong>客服管理</strong>　跟踪订单、协调异常处理，分析客户行为和销售数据。</p></div>
-<div id="education" class="role"><span>教育背景</span><h3>武汉科技大学</h3><p>工商管理，成人本科<br>武汉软件工程职业学院，电子信息工程，全日制大专</p></div>
-</div></section>
-</main>
-<footer id="contact"><div class="section-inner"><div class="section-label">联系张百川</div>
-<h2>欢迎交流 AI 产品与项目机会</h2>
-<a class="inline" href="mailto:m15827442533@163.com">m15827442533@163.com</a>
-<div class="end"><span>武汉　© 2026 张百川</span><a href="https://github.com/ZBCs-StudioCr-CN/ZBCs-StudioCr-CN.github.io">主页源码</a><a href="#top">回到顶部 ↑</a></div>
-</div></footer>
+
 <script>
-// 每例仅保留调用耗时和细目表的 [题型、单题分值、题数]，不含教材和会话数据。
-const cases = [[[20.6,24.8,10.2],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[18,18.4,9.8],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[14.9,27.3,10.4],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[17.8,15.7,10.1],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[15.6,13.6,10.4],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[23.5,17.3,9.9],[["单选",2,4],["判断",1,2],["简答",4,1],["其他",6,1]]],[[26,25.2,19.1,25.3,13.8],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[29,29.7,16.1,29.2,12.8],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[23.4,19.6,13.3,20.3,12.3],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[21.9,22.9,8.1,22.5,15],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[27.6,22.6,12.3,18.4,14.6],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[24.4,19.2,14.7,22.8,12.1],[["单选",2,8],["判断",2,4],["简答",8,2],["其他",10,2]]],[[31.3,30.3,14.1,28.3,15.5],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[37.4,35.3,23.2,33.9,17.7],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[32.1,27.7,17.7,35.1,16.4],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[23.4,23.7,14.5,22,15.7],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]],[[28.8,29.1,21.1,22.9,21],[["单选",2,24]]],[[32.5,23.2,15,31.9,17.7],[["单选",2,12],["判断",2,6],["简答",6,4],["其他",20,2]]]];
-const plans = [
-  [['单选',2,4],['判断',1,2],['简答',4,1],['其他',6,1]],
-  [['单选',2,8],['判断',2,4],['简答',8,2],['其他',10,2]],
-  [['单选',2,12],['判断',2,6],['简答',6,4],['其他',20,2]]
-];
-const controls = document.querySelector('#case');
-const group = i => Math.floor(i / 6);
-const count = rows => rows.reduce((s, [, , n]) => s + n, 0);
-const total = rows => rows.reduce((s, [, score, n]) => s + score * n, 0);
-const distribution = rows => rows.map(([type, score, n]) => '<span>'+(type === '其他' ? '实操等' : type) + ' ' + n + '×' + score + '分</span>').join('');
-for(let i=0; i<20; i++){
-  const name = i < cases.length ? ['单元测','期中测','期末考试'][group(i)] + ' / ' + count(plans[group(i)]) + ' 题' : ['未说明授课范围','学期不存在'][i-18];
-  controls.add(new Option('T' + String(i+1).padStart(2,'0') + '　' + name, i));
+// ── Scroll Progress ────────────────────────────
+const scrollBar = document.getElementById('scrollBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  scrollBar.style.width = pct + '%';
+}, { passive: true });
+
+// ── Nav scroll state ───────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+// ── Reveal on scroll ───────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Experience segmented tabs ──────────────────
+const expTabs = [...document.querySelectorAll('.exp-tab')];
+const expTrack = document.getElementById('expTrack');
+const expViewport = document.getElementById('expViewport');
+const expItems = [...expTrack.querySelectorAll('.exp-item')];
+function showExp(i) {
+  expTabs.forEach((t, k) => {t.classList.toggle('active', k === i); t.setAttribute('aria-selected',String(k===i))});
+  expTrack.style.transform = `translateX(-${i * 100}%)`;
+  expViewport.style.height = expItems[i].offsetHeight + 'px';
 }
-function renderCase(){
- const i=controls.selectedIndex, view=document.querySelector('#result');
- if(i>=cases.length){
-   view.innerHTML=i===18 ?
-   '<h4>符合预期，先向教师追问</h4><p>教师没有交代课程与已授范围。助手先请求补充信息，未自行拟卷。这种情况下，不出卷才是正确行为。</p>' :
-   '<h4>未通过，接受了错误学期</h4><p>课程目录中没有指定学期。助手仍接受请求，随后停在准备阶段。应先校验学期是否存在，提示教师重新选择。</p>';
-   return;
- }
- const [times,rows]=cases[i], plan=plans[group(i)];
- const ok=total(rows)===total(plan) && count(rows)===count(plan) && plan.every(([type,points,n]) => rows.some(r=>r[0]===type && r[1]===points && r[2]===n));
- const score=(label,list)=>'<div><dt>'+label+'</dt><dd><b>'+count(list)+' 题　'+total(list)+' 分</b><br>'+distribution(list)+'</dd></div>';
- const parts=times.length===3 ? ['学生卷','教师卷','细目表'] : ['学生卷上','学生卷下','教师卷上','教师卷下','细目表'];
- view.innerHTML='<dl class="scores">'+score('组卷要求',plan)+score('实际细目表',rows)+'</dl>'+
- '<h4>'+(ok?'题量、题型分布和总分相符':'总分少了 '+(total(plan)-total(rows))+' 分，需重新组卷')+'</h4>'+
- '<p>'+(ok?'这份卷子通过了结构检查，仍需核对题干、答案与教材依据。':'第 13 至 24 题延续了前半卷的单选题格式，遗漏了判断、简答和综合题。只数题目会漏掉这个错误。')+'</p>'+
- '<div class="timing">'+times.map((v,j)=>'<div><span>'+parts[j]+'</span><span class="track"><i style="width:'+v/60*100+'%"></i></span><span>'+v.toFixed(1)+' 秒</span></div>').join('')+'</div>'+
- '<p class="small">共 '+times.length+' 次调用，累计 '+times.reduce((a,b)=>a+b,0).toFixed(1)+' 秒。每条横线代表 60 秒，分段控制了单次耗时，整卷仍需等待。</p>';
+expTabs.forEach((t, i) => t.addEventListener('click', () => showExp(i)));
+showExp(0);
+function syncHeight(){showExp(Math.max(0,expTabs.findIndex(t=>t.classList.contains('active'))))}
+window.addEventListener('load',syncHeight);
+document.fonts.ready.then(syncHeight);
+window.addEventListener('resize', () => {
+  const i = expTabs.findIndex(t => t.classList.contains('active'));
+  showExp(i < 0 ? 0 : i);
+});
+
+// ── Cursor follower ────────────────────────────
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+});
+function animRing() {
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animRing);
 }
-controls.selectedIndex=16;
-controls.onchange=renderCase;
-document.querySelector('#next').onclick=()=>{controls.selectedIndex=(controls.selectedIndex+1)%controls.length;renderCase()};
-renderCase();
-document.querySelector('#replay').hidden=false;
-</script></body></html>
+animRing();
+
+// Expand ring on hoverable elements
+document.querySelectorAll('a, button, .work-card, .proj-item, .skill-badge').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width = '48px';
+    ring.style.height = '48px';
+    ring.style.borderColor = 'var(--cream)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+    ring.style.borderColor = 'var(--copper)';
+  });
+});
+
+// ── Email modal ────────────────────────────────
+function showEmailModal() {
+  const m = document.getElementById('emailModal');
+  m.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function hideEmailModal() {
+  const m = document.getElementById('emailModal');
+  m.classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') hideEmailModal();
+});
+</script>
+</body>
+</html>

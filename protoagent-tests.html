@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoAgent 测试详情 · 张百川</title>
+<meta name="description" content="一个字的局部编辑实验、三种视口的前后对照和教师知识库原型的 12 项浏览器验收。">
+<meta property="og:image" content="https://zbcs-studiocr-cn.github.io/images/proto.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ede8df;background:#0e0d0b;font:16px/1.85 "Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+nav{border-bottom:1px solid #ede8df21;background:#0e0d0bf0}nav div,main,footer{width:min(1080px,90%);margin:auto}
+nav div,footer{display:flex;justify-content:space-between;align-items:center;padding:19px 0;gap:16px;flex-wrap:wrap}
+a{color:#eca764;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{color:#fff}nav a,footer a{font-size:14px;text-decoration:none}
+nav .logo{font:bold 24px Georgia,"Noto Serif SC",serif;color:inherit}em,nav span{color:#d4843a}
+h1,h2,h3{font-family:Georgia,"Noto Serif SC","Songti SC",serif;line-height:1.3;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(44px,6vw,80px);margin:18px 0}h2{font-size:clamp(27px,3.4vw,40px);margin:12px 0 22px}h3{font-size:22px}
+p,td{color:#c5bcb0}p{max-width:48em;margin:0 0 18px}
+small,figcaption{font-size:14px;color:#b5ac9f;display:block;margin-top:12px}
+.label{font:14px/1.6 Consolas,"Microsoft YaHei",monospace;letter-spacing:.08em;color:#e49b54}
+header,section{padding:64px 0;border-bottom:1px solid #ede8df24}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}
+figure{margin:0}img{width:100%;height:auto;display:block;border-radius:12px}
+.links{display:flex;flex-wrap:wrap;gap:14px 24px;font-size:15px;align-items:center}
+.primary{display:inline-block;padding:10px 19px;background:#df9651;border-radius:6px;color:#171410;text-decoration:none;font-weight:600}.primary:hover{color:#171410;background:#f4c28a}
+.panel{padding:clamp(18px,4vw,34px);background:#191610;border:1px solid #ede8df20;border-radius:16px;margin:26px 0 18px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 26px}
+.compare div{padding:18px;background:#24211b;border-radius:9px;color:#c5bcb0;font-size:14px}
+.compare b{display:block;font-size:clamp(18px,3vw,24px);color:#ede8df;font-weight:500}
+mark{background:#d4843a26;color:#ffb979;padding:0 2px}
+fieldset{border:none;padding:0;margin:10px 0}legend{padding:0;margin-bottom:10px;color:#c5bcb0}button{border:1px solid #ede8df38;padding:10px 19px;cursor:pointer;background:none;color:#eee;font:15px Consolas,monospace;border-radius:5px;margin:0 6px 7px 0}button[aria-pressed=true]{color:#14110d;background:#e29a55;border-color:#e29a55}
+button:hover,button:focus-visible{outline:1px solid #d4843a}
+output{display:block;margin-top:9px;color:#efe1cf}
+code{font:15px Consolas,monospace;color:#eeb77e;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:15px 14px 15px 0;border-bottom:1px solid #ede8df1c;font-size:15px;vertical-align:top}th{color:#eee;font-weight:500;min-width:7em}thead th{color:#e49b54}
+footer{padding:42px 0 60px}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:26px}section,header{padding:40px 0}.compare{gap:7px}.compare div{padding:12px 8px}button{padding:10px 13px}th{min-width:5.5em}td,th{font-size:14px;padding-right:7px}}
+</style></head>
+<body>
+<nav><div><a href="./" class="logo">张<span>百川</span></a><a href="./#protoagent">← 返回个人作品集</a></div></nav>
+<main>
+<header class="grid"><div><div class="label">测试详情　/　v2.0.0-alpha.1</div><h1>Proto<em>Agent</em></h1>
+<p>用 AI 修改一份已经能操作的原型，怎样确认它只动了指定的位置？我用教师知识库做了两类检查，先核对界面变化，再把实际业务流程走一遍。</p>
+<div class="links"><a class="primary" href="https://zbcs-studiocr-cn.github.io/ProtoAgent/" target="_blank" rel="noopener">体验原型 ↗</a><a href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent/blob/main/docs/verification.md">查看版本测试记录 ↗</a></div></div>
+<figure><img src="images/proto.jpg" width="1280" height="860" alt="教师知识库原型，有六张资料卡和一个新建知识库按钮"><figcaption>公开演示使用模拟数据。下方实验在独立工程中完成。</figcaption></figure></header>
+<section><div class="label">01　/　局部修改</div>
+<h2>只改首页按钮，弹窗标题要保留</h2>
+<p>首页按钮和弹窗标题原来都叫“新建知识库”。我把可编辑范围限制在 <code>kb / title / props.button</code>，先校验旧值，再预演替换。提交后检查其他五个节点的摘要，打开弹窗核对标题，最后回滚。</p>
+<div class="panel">
+<div class="label">文案对照</div>
+<div class="compare"><div>首页按钮 · 修改前<b>新建知识库</b></div><div>首页按钮 · 修改后<b><mark>创</mark>建知识库</b></div><div>弹窗标题 · 修改前<b>新建知识库</b></div><div>弹窗标题 · 修改后<b>新建知识库</b></div></div>
+<fieldset><legend>选择视口宽度，查看该次截图比对记录</legend><button aria-pressed="true">1440</button><button aria-pressed="false">1280</button><button aria-pressed="false">768</button></fieldset>
+<output aria-live="polite">1440 像素宽下，差异位于 (1193, 148) 至 (1211, 162)。按钮容许区域外差异为 0，回滚后首页截图与原图字节一致。</output>
+</div>
+<small>坐标以截图左上角为原点。像素对比只覆盖这个按钮的单字段改动及正常首页。弹窗标题另用浏览器检查，未把整站算入像素比对。</small></section>
+<section class="grid"><div><div class="label">02　/　公开演示复测</div><h2>名称重复，用户不必重新填写</h2>
+<p>让“新建知识库”按钮获得焦点，按 Enter，输入已有的“虚拟现实”并提交。原型提示名称已存在，输入框保留原值。按 Esc 关闭后，焦点回到新建按钮。</p>
+<p>再用描述里的“布光”搜索，列表只显示“摄影与光线”。这两条路径在 1440、1280 和 768 像素宽的 Chromium 浏览器中均复测通过。</p></div>
+<figure><a href="images/duplicate.jpg"><img src="images/duplicate.jpg" width="1280" height="850" loading="lazy" alt="新建知识库弹窗保留虚拟现实四个字，并提示名称已存在，请换一个名称"></a><figcaption>复测截图，点击可查看原图。</figcaption></figure></section>
+<section><div class="label">03　/　版本回归</div><h2>两套模板，12 项浏览器验收</h2>
+<p>版本测试中，标准版和精简版都通过以下 12 项。每套模板各执行一次完整业务流程。三个视口另做截图和键盘焦点检查。</p>
+<table><thead><tr><th>场景</th><th>通过条件</th></tr></thead><tbody>
+<tr><th>空白名称</th><td>仅输入空格时阻止提交，记录数不变。</td></tr>
+<tr><th>重名</th><td>提示名称冲突，保留输入内容。</td></tr>
+<tr><th>创建</th><td>新问答库排在首位，名称、类型与记录 ID 均可核对。</td></tr>
+<tr><th>重复点击</th><td>请求未结束时禁用提交，最终只新增一条记录。</td></tr>
+<tr><th>异常处理</th><td>超时保留草稿并允许重试，无权限时禁止提交。</td></tr>
+<tr><th>重新加载</th><td>刷新后搜索新名称，返回同一条记录。</td></tr>
+<tr><th>搜索</th><td>支持描述关键词，清空无结果的查询后恢复列表。</td></tr>
+<tr><th>收藏</th><td>列表和详情的收藏状态一致，精简版可从列表取消。</td></tr>
+<tr><th>切换视图</th><td>切换到列表后仍保留收藏筛选条件。</td></tr>
+<tr><th>取消创建</th><td>取消不写入，重新打开时表单为空。</td></tr>
+<tr><th>重置</th><td>清除对模拟数据的修改，恢复初始条数。</td></tr>
+<tr><th>键盘操作</th><td>Tab 定位入口，Enter 打开并聚焦名称框，Esc 关闭后焦点返回。</td></tr>
+</tbody></table></section>
+<section><div class="label">04　/　工程交付</div><h2>原型导出后，跳转目标还在吗？</h2>
+<p>交接样例包含 3 个页面和 5 个跳转。回读 RP 9 文件后，5 个目标逐项匹配，没有失效引用。React 模拟渲染还检查了 3 条流程、10 次点击，包括一次应当被拦截的操作。</p>
+<p>RP 9 检查覆盖文件结构和目标引用，尚未在 Axure 桌面客户端逐页播放。</p>
+<div class="links"><a href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent">GitHub 源码 ↗</a><a href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent/blob/main/docs/results.json">测试数据 ↗</a><a href="https://github.com/ZBCs-StudioCr-CN/ProtoAgent/releases/tag/v2.0.0-alpha.1">版本与示例下载 ↗</a></div></section>
+</main><footer><a href="./#protoagent">← 返回 ProtoAgent 项目卡片</a><a href="./#nianlun">查看年轮项目 →</a></footer>
+<script>
+const bounds={'1440':[1193,1211],'1280':[1113,1131],'768':[641,658]};
+const buttons=document.querySelectorAll('fieldset button');
+for(const btn of buttons)btn.onclick=()=>{
+ const width=btn.textContent,[left,right]=bounds[width];
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ document.querySelector('output').textContent=width+' 像素宽下，差异位于 ('+left+', 148) 至 ('+right+', 162)。按钮容许区域外差异为 0，回滚后首页截图与原图字节一致。';
+};
+</script></body></html>
